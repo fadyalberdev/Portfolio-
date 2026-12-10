@@ -60,6 +60,7 @@ export default function FeaturedProject() {
   );
 
   const active = step >= 0 ? featured.highlights[step].nodes : [];
+  const screenshots = featured.screenshots.filter((s) => s.src);
 
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="mx-auto max-w-site px-5 py-28 sm:px-8 lg:px-12 lg:py-44">
@@ -114,8 +115,10 @@ export default function FeaturedProject() {
         </div>
       </div>
 
+      {/* Only frames with an image are shown, so an unfinished slot never looks broken. */}
+      {screenshots.length > 0 && (
       <ul aria-label="AXIOM screenshots" className="mt-14 grid gap-5 md:grid-cols-3">
-        {featured.screenshots.map((s) => (
+        {screenshots.map((s) => (
           <li key={s.caption}>
             <figure>
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-coal">
@@ -141,6 +144,7 @@ export default function FeaturedProject() {
           </li>
         ))}
       </ul>
+      )}
     </section>
   );
 }

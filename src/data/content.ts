@@ -79,7 +79,7 @@ export const featured = {
   name: "AXIOM",
   tagline: "an AI-powered real estate platform for Egypt",
   summary:
-    "A production-grade property platform for the Egyptian market, with sell and rent listings, a dedicated Housemates module for students and newcomers sharing a home, and AI throughout: natural-language search, a chatbot, recommendations and fraud scoring.",
+    "A property platform for the Egyptian market, with sale and rent listings, shared housing for students and newcomers, and AI throughout: natural-language search, a RAG chatbot, recommendations and fraud scoring.",
   meta: [
     { label: "Role", value: "Backend & AI lead" },
     { label: "Team", value: "7 engineers" },
@@ -90,18 +90,18 @@ export const featured = {
   // Node ids: web, api, db, llm, stripe, tests
   highlights: [
     { title: "Next.js frontend", body: "TypeScript and Tailwind UI for search, listings, chat, checkout and an admin moderation console.", nodes: ["web"] },
-    { title: "FastAPI backend", body: "15 REST routers, JWT auth with role-based access, and a listing approval workflow: pending, approved, active.", nodes: ["api"] },
+    { title: "FastAPI backend", body: "14 domain routers, JWT auth with role-based access, rate limiting, and a listing approval workflow: pending, approved, active.", nodes: ["api"] },
     { title: "RAG with a local LLM", body: "Ollama and pgvector power natural-language search, a chatbot, recommendations and heuristic fraud scoring.", nodes: ["llm", "db"] },
-    { title: "Stripe payments", body: "Booking fees and subscription plans, kept in sync through webhooks.", nodes: ["stripe"] },
-    { title: "Housemates", body: "A shared-housing module for students relocating to Cairo, and the platform's main differentiator.", nodes: ["web", "api", "db"] },
-    { title: "Tested end to end", body: "A Playwright suite covering auth, search, listings, payments and the AI flows.", nodes: ["tests"] },
+    { title: "Stripe subscriptions", body: "Owner subscription plans, kept in sync through signature-verified webhooks that are safe to retry.", nodes: ["stripe"] },
+    { title: "Shared housing", body: "Room-level listings with compatibility scoring for students relocating to Cairo, the platform's main differentiator.", nodes: ["web", "api", "db"] },
+    { title: "Tested end to end", body: "119 backend tests in CI, plus a Playwright suite covering auth, search, listings, pricing and the AI chat.", nodes: ["tests"] },
   ],
   stack: ["FastAPI", "Python", "Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "pgvector", "Ollama", "RAG", "Stripe", "JWT", "Playwright"],
   // Screenshot frames under the case study. Add files to /public/projects and set src,
   // e.g. "/projects/axiom-search.png". An empty src shows a placeholder frame.
   screenshots: [
     { src: "", alt: "AXIOM natural-language search results", caption: "Search" },
-    { src: "", alt: "AXIOM Housemates listing", caption: "Housemates" },
+    { src: "", alt: "AXIOM shared housing listing", caption: "Shared housing" },
     { src: "", alt: "AXIOM admin moderation console", caption: "Admin console" },
   ],
   links: [
@@ -120,9 +120,9 @@ export const moreProjects = {
       name: "Coffee Shop E-Commerce",
       repo: "coffee-shop",
       description:
-        "Full-featured coffee storefront with a Flask backend: auth, sessions, a database-driven catalog, cart and checkout on SQLite.",
+        "Flask storefront with a filtered catalog, cart, Stripe checkout and an admin dashboard. CSRF protection, signed password-reset links, and tests in CI.",
       language: "Python",
-      tags: ["Flask", "SQLite", "HTML/CSS", "JavaScript"],
+      tags: ["Flask", "SQLAlchemy", "Stripe", "pytest"],
       href: "https://github.com/fadyalberdev/coffee-shop",
     },
   ],

@@ -8,6 +8,7 @@ import SectionHeader from "./SectionHeader";
  * mark their picks (an SVG stroke that draws itself on).
  */
 export default function BeyondCode() {
+  const gallery = beyond.gallery.filter((g) => g.src);
   return (
     <section aria-labelledby="beyond-title" className="mx-auto max-w-site px-5 py-28 sm:px-8 lg:px-12 lg:py-44">
       <SectionHeader id="beyond-title" title={beyond.heading} intro={beyond.intro} />
@@ -22,10 +23,12 @@ export default function BeyondCode() {
         ))}
       </ul>
 
+      {/* The film strip appears once at least one photo is added. */}
+      {gallery.length > 0 && (
       <div className="mt-14 rounded-sm bg-[#1b1611] px-3 py-1 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] sm:px-5">
         <div className="sprockets" aria-hidden="true" />
         <ul aria-label="Photography and design work" className="grid grid-cols-2 gap-3 py-2 sm:grid-cols-3 lg:grid-cols-6">
-          {beyond.gallery.map((g, i) => (
+          {gallery.map((g, i) => (
             <li key={i} className="group">
               <figure>
                 <div className="relative aspect-[3/2] lg:aspect-[2/3]">
@@ -68,6 +71,7 @@ export default function BeyondCode() {
         </ul>
         <div className="sprockets" aria-hidden="true" />
       </div>
+      )}
     </section>
   );
 }
